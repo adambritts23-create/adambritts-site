@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090e0e">
+  <meta name="description" content="A red-lit laboratory, fluorescent glassware, and a closer look at the beaker. An original Blender scene from Adam’s Laboratory.">
+  <title>After hours · Adam’s Laboratory</title>
+  <link rel="stylesheet" href="scene.css">
+</head>
+<body>
+  <header><a href="../">AB <span>ADAM’S LABORATORY</span></a><a class="return" href="../laboratory/">Open the laboratory ↗</a></header>
+  <main>
+    <div class="heading"><div><p class="eyebrow">BLENDER SCENE STUDY</p><h1>The laboratory, after hours.</h1></div><p class="intro">Red light. Green fluorescence.<br>A closer look at the chemistry.</p></div>
+    <section class="viewer" id="viewer" aria-label="Laboratory scene preview">
+      <div class="image-wrap">
+        <img id="scene" src="room.webp" width="1440" height="810" alt="A dark red-lit laboratory with green fluorescent glassware and a softly illuminated central beaker" fetchpriority="high">
+        <button class="hotspot" id="inspect" aria-label="Inspect the central beaker"><span aria-hidden="true">＋</span></button>
+      </div>
+      <div class="toolbar">
+        <div class="views" role="group" aria-label="Choose a camera view"><button data-view="room" aria-pressed="true">Room</button><button data-view="beaker" aria-pressed="false">Beaker</button></div>
+        <span class="view-note" id="view-note" aria-live="polite">Select the beaker to look closer.</span>
+        <button id="fullscreen">Full screen ⛶</button>
+      </div>
+    </section>
+    <footer><span>Rendered artwork · fluorescence is illustrative.</span><a href="atmospheric-laboratory.blend" download>Download Blender scene ↓</a></footer>
+  </main>
+  <script src="scene.js"></script>
+</body>
+</html>
