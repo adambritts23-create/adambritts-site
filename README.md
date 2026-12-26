@@ -1,114 +1,101 @@
 # Adam’s Laboratory
 
-**Chemical engineering, explored.**
+[**Open Chemical Equilibrium**](https://adambritts23-create.github.io/adambritts-site/laboratory/) · [Watch the chromium experiment](https://adambritts23-create.github.io/adambritts-site/laboratory/lessons/chromium-short-v3.mp4) · [Explore the website](https://adambritts23-create.github.io/adambritts-site/) · [Downloads](https://github.com/adambritts23-create/adambritts-site/releases)
 
-A personal collection of scientific tools, interactive experiments and creative projects by **Adam Britts**. Build a chemical system, explore its equilibrium, and take a prepared sample into the Wet Lab.
+**Adam’s Laboratory** is a browser-based chemical engineering project by **Adam Britts**. Its main application, **Adam’s Chemical Equilibrium**, lets you build an aqueous mixture, calculate what stays dissolved and what precipitates, and explore how the result changes with pH or electrode potential.
 
-[Explore the website](https://adambritts23-create.github.io/adambritts-site/) · [Open Chemical Equilibrium](https://adambritts23-create.github.io/adambritts-site/laboratory/) · [Downloads](https://github.com/adambritts23-create/adambritts-site/releases)
+The beaker and the diagrams show the same calculation. Click a point on a solubility curve to inspect the mixture there. On a supported Pourbaix map, one click sets both pH and potential.
 
-<img src="nuclear-night-shift.png" alt="Adam’s Laboratory — Nuclear Night Shift, decorative laboratory artwork" width="960">
+**Familiar with HaltaFall or SPANA?** The laboratory solves the same kind of multicomponent equilibrium problem with its own JavaScript solver. [See how the methods, results and timings compare](#how-it-compares-with-haltafall).
 
-*The laboratory artwork sets the atmosphere. Calculated results come from the scientific models.*
+## Try it in a minute
 
-## The collection
+1. Open [Calculation](https://adambritts23-create.github.io/adambritts-site/laboratory/) and click the beaker. Choose **Cr** and select **Cr³⁺** as the component. Click **Done**.
+2. Set the total to **0.001 mol/kg H₂O**. Leave **pH** as the horizontal axis.
+3. Choose **Solubility** and click along the curve from acidic to alkaline conditions. Watch the dissolved chromium total and the precipitated fraction beside the beaker.
+4. Switch to **Log C** at the same pH. Look for the individual aqueous species and solids that explain the curve.
 
-| Workspace | What you can explore | Availability |
-| --- | --- | --- |
-| **Chemical Equilibrium · Calculation** | Beaker-based composition, speciation, combined solubility curves, supported Pourbaix/predominance maps and response surfaces | [Open in browser](https://adambritts23-create.github.io/adambritts-site/laboratory/) |
-| **Chemical Equilibrium · Wet Lab** | Interactive acid/base and supported redox titrations, with sample transfer from Calculation | Inside Chemical Equilibrium |
-| **Electrochemistry** | Karl Fischer titration and Fluoride ISE simulations | [Open workspace](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=electrochemistry) |
-| **Adam’s Laboratory · The game** | A separate playable laboratory world | [Windows preview releases](https://github.com/adambritts23-create/adambritts-site/releases) |
-| **Reaction Engineering** | A reserved home for future development | Placeholder; no application yet |
+The useful distinction is between **how much chromium you added**, **how much remains dissolved across all complexes**, and **how much is free Cr³⁺**. These can differ by orders of magnitude.
 
-## Start exploring
+<img src="nuclear-night-shift.png" alt="Adam’s Laboratory artwork showing a laboratory bench under red and green light" width="960">
 
-1. Open **Chemical Equilibrium** and let the thermodynamic database load.
-2. Click the beaker to choose elements and component forms. Set their analytical totals beside it.
-3. Choose a diagram and axis conditions. For **Log solubilities**, select the components you want to compare on the same graph.
-4. Select **Plot diagram**, then inspect individual calculated samples alongside the beaker.
-5. Use **Send to Wet Lab →** to transfer a sample. From a selected accepted calculation point, the transfer includes its pH and the whole analytical inventory, including precipitated material. Review the sample volume and prepare the experiment in Wet Lab.
+## Choose a workspace
 
-Calculation totals normally use **mol/kg H₂O**. Transfer to Wet Lab uses an explicit water-mass-per-volume assumption, defaulting to **1 kg water per litre**. This is an approximation that can be changed, not a general equivalence between molality and molarity.
+| Open | What to try |
+| --- | --- |
+| [Calculation](https://adambritts23-create.github.io/adambritts-site/laboratory/) | Compare dissolved totals, individual species and solids. Explore pH, component totals and supported pH–Eh maps. |
+| [Solution bench](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=bench) | Inspect two solutions side by side, overlay Pourbaix diagrams or connect a cell. |
+| [Redox lab · experimental](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=redox-lab) | Load the iron example to see how a finite amount of metallic iron changes a ferric solution. |
+| [Wet lab](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=wet-lab) | Transfer a sample from Calculation and explore acid–base or supported redox titrations. |
+| [Reaction engineering](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=reactor) | Mix feeds in a stirred tank or follow material through a pump, precipitation tank and settler in a steady-state flowsheet. |
+| [Database](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=database) | Look up component forms, reactions, equilibrium constants and source references. |
+| [Electrochemistry](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=electrochemistry) | Explore Karl Fischer titration and a fluoride ion-selective electrode. |
+| [Educational videos](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=educational-videos) | Follow the chromium reduction and precipitation example, the silver lesson or Karl Fischer titration. |
 
-For the Windows game preview, download the ZIP from Releases, extract the complete folder, and open `AdamsLaboratory.exe`.
+## How it compares with HaltaFall
 
-## Pourbaix comparison
+[HALTAFALL, described by Ingri and colleagues in 1967](https://pubmed.ncbi.nlm.nih.gov/18960228/), calculates the composition of equilibrium mixtures from known equilibrium constants and overall composition. [Ignasi Puigdomenech’s Eq-Diagr project](https://github.com/ignasi-p/eq-diagr) includes the Java HaltaFall implementation and the SPANA diagram tools.
 
-Pourbaix maps now show predominant species together with their oxidation states, including mixed-valence solids. The oxidation-state view remains selectable.
+| Question | Adam’s Chemical Equilibrium |
+| --- | --- |
+| What is shared? | The chemical problem. Component balances and mass action must hold together, including the constraints imposed by any stable solids. |
+| What runs in the browser? | An independent JavaScript solver. It uses scaled Newton iterations in log activity space and tests which combinations of pure solids satisfy the balances and saturation conditions. |
+| How are diagrams accelerated? | Neighbouring points can reuse a previous solution and its solids. A compact calculation handles suitable points. Ambiguous phase changes and difficult points return to the full solver. |
+| Where does HaltaFall enter? | The development tests compare selected systems with independent Java HaltaFall results. The browser runs without Java. |
 
-Open **Compare two predominance maps** in a calculated Pourbaix result to compare Fe and Cu on the same pH/Eh grid. Select either element to emphasize its labels and boundaries while the other fades. Clicking the map inspects both equilibria at the same coordinates; the beaker remains linked to the original system.
+### Agreement and speed
 
-These are independent equilibria, not a mixed-solution calculation or a reaction-spontaneity verdict. The comparison element uses its own element–water system and specified total. Shared ligands, cross-metal solids and coupled reactions require additional modeling.
+In a **2,565-point copper pH–Eh comparison**, the predominant oxidation state and the set of solids agreed at every grid point. Other reference cases cover acid–base equilibria, complex formation, precipitation, redox and fixed activities. Agreement applies to the systems and assumptions tested.
 
-Acetate preparation now preserves species charges, avoiding false duplicate identities for Fe(III) and Al(III) complexes. Database includes an acetate browsing shortcut and a CDTA literature reference panel; CDTA constants are not active solver data.
+The following development benchmark measured prepared equilibrium calculations in both scan directions. The second test deliberately switched solids at almost every step.
 
-## Scientific approach
+| Test | Points | Phase changes | Laboratory JS | Java HaltaFall | Time ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Calcium/chloride and mixed carbonate scans | 598 | 12 | 9.01 ms | 6.28 ms | 1.43× |
+| Repeated precipitation, dissolution and solid replacement | 480 | 474 | 20.73 ms | 7.35 ms | 2.82× |
 
-- Equilibria use the selected source reactions, component balances and supported phase constraints. Solid amounts follow stoichiometry.
-- The main calculation engine currently uses **ideal activities at 25 °C and a declared pressure of 1 bar**. Nonideal activity corrections and general temperature/pressure dependence are not implemented in this path.
-- Combined solubility curves share the **same mixed-system equilibrium**. They represent total dissolved component at accepted solid saturation, rather than the amount of a particular precipitate.
-- Unsaturated solubility samples, failed calculations and unsupported conditions remain explicit. Missing values are not filled with invented equilibria.
-- Pourbaix and predominance support depends on the selected chemistry and available metadata. The application distinguishes independently reference-validated conditions from internally verified calculations.
-- Beaker graphics are schematic. Their appearance is not a quantitative prediction of solution colour, particle size or precipitation kinetics.
+HaltaFall was faster in both tests. Across these 1,078 points, the largest absolute concentration difference was below **8 × 10⁻¹² mol/kg H₂O**. This measures agreement between two calculations using the same inputs. The underlying thermodynamic data carry their own uncertainty.
 
-Thermodynamic records retain their source references and provenance from the Spana/MEDUSA/DataBase ecosystem associated with **Ignasi Puigdomenech**. These records were not authored by Adam. The application’s solver is separate; selected calculations are checked against independent **HaltaFall** reference results.
+<details>
+<summary>Benchmark conditions</summary>
 
-### Calculation performance
+AMD Ryzen 7 7840U, Node.js 24.15.0, ideal activities at 25 °C and 1 bar. The totals sum directional medians after warm-up. Each direction began a fresh scan. Java HaltaFall used a tolerance of 10⁻¹⁰. Timings exclude input preparation, grid storage, rendering, inspection and export.
 
-Interactive sweeps and maps reuse neighbouring solutions and likely solid phases. Each point still passes the existing scientific acceptance checks. Difficult or near-degenerate cases fall back to the exhaustive phase search.
+</details>
 
-Local measurements for the October 2026 optimization:
+## Reading the chemistry
 
-| Example | Independent exhaustive path | Optimized path |
-| --- | ---: | ---: |
-| Cr³⁺ / Fe²⁺ / Fe³⁺, each at 1 mol/kg H₂O; 101 points over pH 0–14 | 9.8 s | 0.12 s |
-| Mn pH/Eh grid; 195 points | 1.18 s | 0.33 s |
+- **Units and assumptions.** The main calculation uses molality (mol/kg H₂O), ideal activities, unit water activity, 25 °C and a reference pressure of 1 bar. Treat concentrated solutions with particular care. Wet Lab transfer uses an adjustable water mass per litre, initially 1 kg H₂O/L.
+- **Solids.** A dissolved component total counts all its aqueous forms according to stoichiometry. Check the solid amounts separately. A gap in a curve can indicate a failed calculation or an undefined quantity. A gap does not establish zero concentration.
+- **Redox.** Imposing Eh fixes the electron activity. In supported closed redox examples, the reagent inventory constrains the electron balance and the calculation determines Eh. Selecting two elements alone does not guarantee a coupled redox calculation.
+- **Pourbaix maps.** A region identifies a predominant species or oxidation state for the chosen system. Overlaying two independently calculated maps compares them at shared coordinates. To predict the result of mixing, the calculation must include both inventories and their reactions.
+- **Visuals.** The beaker illustrates the equilibrium state. Particle motion and colour are schematic. Use the numerical results for quantities.
 
-These are local calculation timings, not browser rendering guarantees. The release passed **847 development tests**, including numerical comparisons, phase-boundary checks, reverse traversal, cancellation and reference-map checks. Thermodynamic constants and scientific acceptance tolerances were not relaxed for speed.
+**A second experiment.** In [Redox lab](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=redox-lab), click **Load iron example**. It starts with 2 mmol Fe³⁺ and 1 mmol Fe(s) per kg of water at pH 1. The reaction is **2 Fe³⁺ + Fe(s) ⇌ 3 Fe²⁺**. Change the metal dose and ask whether any solid iron remains. This illustrates why a finite metal feed matters.
 
-## About this repository
+## Data and repository guide
 
-This is the **GitHub Pages publication repository**. It contains the homepage, assets and compiled browser application. The full React/Vite development project and its scientific test suite are maintained separately; this checkout is not the complete application build source.
+The [published database snapshot](laboratory/data/thermodynamic-default.json) contains **4,444 imported reaction records** and a separate water identity. The records come from the SPANA/MEDUSA/DataBase ecosystem associated with [Ignasi Puigdomenech](https://github.com/ignasi-p/eq-diagr). Check the individual source, reaction direction, phase and log K when comparing results. Available diagrams depend on the selected components and the data available for them.
 
-```text
-index.html       Homepage and collection
-home.css         Homepage styling
-topic-icons/     Topic artwork
-laboratory/      Published chemistry application and supporting assets
-README.md        This GitHub introduction
-```
+**For developers and AI assistants**
 
-The live site is served from `index.html`; this README is not embedded in the website or added to its navigation.
+ This is the GitHub Pages publication repository. [`index.html`](index.html) serves the homepage. [`laboratory/`](laboratory/) contains the compiled browser app, database, models and lessons. The React/Vite source, solver tests and Java reference harness are maintained separately. Make scientific changes in the development project and rebuild the published app.
 
-### Preview the published site locally
-
-Clone this repository, then run the following from its **parent directory**, keeping the checkout named `adambritts-site`:
+To preview this checkout locally, keep the directory name `adambritts-site` and run the following from its **parent directory**.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/adambritts-site/`. Serving from the parent preserves the application’s `/adambritts-site/laboratory/` asset paths. No Node.js build is needed to preview the published files.
+Open [the local laboratory](http://127.0.0.1:8000/adambritts-site/laboratory/). This preserves the asset paths used on GitHub Pages.
 
-## Feedback
+To [report a discrepancy](https://github.com/adambritts23-create/adambritts-site/issues), include component forms, totals and units, enabled solids, pH, any imposed Eh and its reference electrode, diagram axes and the exact point in question. Include the expected result and its source when possible.
 
-[Report an issue](https://github.com/adambritts23-create/adambritts-site/issues) with the selected components, totals and units, diagram type, axis ranges, and any displayed error. A screenshot helps reproduce UI problems; exact conditions help reproduce chemistry problems.
+<details>
+<summary>Games, walkable laboratory and artwork credits</summary>
 
----
+Try the [separation game](https://adambritts23-create.github.io/adambritts-site/laboratory/?area=game), [walk around the laboratory](https://adambritts23-create.github.io/adambritts-site/laboratory/?floor=upper) or open the [Godot browser preview](https://adambritts23-create.github.io/adambritts-site/walkable-lab/). Use WASD or arrow keys to walk, drag to look and press E at a workstation. The Godot preview connects the upper laboratory and apartment, uses WebGL 2 and requires a keyboard. For the [Windows preview](https://github.com/adambritts23-create/adambritts-site/releases), extract the complete ZIP and open `AdamsLaboratory.exe`.
 
-Built around an engineer’s curiosity: chemistry, equilibrium, and the bigger process picture.
+The browser preview uses [Godot 4.7.2 (MIT)](https://godotengine.org/license/), laboratory models by [MilkAndBanana / jamesdev](https://milkandbanana.itch.io/lab-assets) (CC0), environment models by [Quaternius](https://quaternius.itch.io/modular-sci-fi-megakit) (CC0) and textures from [Poly Haven](https://polyhaven.com/license) (CC0). The architecture, apartment layout and browser integration were adapted from the desktop project.
 
-### Walkable laboratory
-
-[Enter the walkable lab](https://adambritts23-create.github.io/adambritts-site/laboratory/?floor=upper), also available beside Calculation and Wet Lab in Chemical Equilibrium. It uses the current shared chemistry tools and includes Adam’s apartment through **Adam’s Home**. Walk with WASD or arrow keys, drag to look, and use **E** at a workstation. The downloadable game remains a separate experience.
-
-
-### Godot browser preview
-
-[Explore the upper laboratory and apartment](https://adambritts23-create.github.io/adambritts-site/walkable-lab/).
-
-The original Godot upper floor connects directly to Adam’s apartment through a corridor. Workstations open the existing chemistry application in an overlay. Desktop controls: WASD to walk, mouse to look, Shift to run, E to interact, and Esc for the menu.
-
-The single-threaded WebGL 2 export lives in `walkable-lab/`. Its first download is approximately 54 MB; initial shader compilation took 30–40 seconds on the test machine, with approximately 30 fps afterward. Browser lighting is simplified. Touch controls are not included in this preview. The lighter walkable view remains available inside Chemical Equilibrium.
-
-Engine: [Godot 4.7.2, MIT license](https://godotengine.org/license/). Laboratory models: [MilkAndBanana / jamesdev](https://milkandbanana.itch.io/lab-assets), CC0. Additional environment models: [Quaternius](https://quaternius.itch.io/modular-sci-fi-megakit), CC0. Environment textures: [Poly Haven](https://polyhaven.com/license), CC0. Architecture, apartment layout and browser integration are adapted from the desktop project. The runtime export is published here; development source is maintained separately.
+</details>
